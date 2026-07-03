@@ -1,0 +1,29 @@
+[database]
+connection_string_env = "OMOP_SQLSERVER_CONNECTION_STRING"
+
+[query]
+schema = "dbo"
+table = "measurement"
+date_column = "measurement_date"
+person_id_column = "person_id"
+concept_id_column = "measurement_concept_id"
+concept_id = 4048227
+aggregation = "count"
+date_granularity = "month"
+start_date = "2024-01-01"
+end_date = "2024-12-31"
+
+[denominator]
+kind = "table_count"
+schema = "dbo"
+table = "visit_occurrence"
+date_column = "visit_start_date"
+
+[chart]
+title = "Sepsis Screening Completion %"
+subtitle = "Screening events as proportion of eligible admissions"
+chart_type = "p"
+y_axis_unit = "percentage"
+y_axis_label = "Completion (%)"
+output_html = "output/sepsis_screening_percentage.html"
+output_csv = "output/sepsis_screening_percentage.csv"

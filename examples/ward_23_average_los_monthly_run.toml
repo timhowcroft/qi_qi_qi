@@ -1,0 +1,44 @@
+[database]
+connection_string_env = "OMOP_SQLSERVER_CONNECTION_STRING"
+
+[query]
+table = "visit_detail"
+date_column = "visit_detail_start_datetime"
+datetime_column = "visit_detail_start_datetime"
+person_id_column = "person_id"
+visit_occurrence_id_column = "visit_occurrence_id"
+aggregation = "avg"
+value_expression = "DATEDIFF(minute, m.[visit_detail_start_datetime], COALESCE(m.[visit_detail_end_datetime], GETDATE())) / 1440.0"
+date_granularity = "month"
+start_date = "2023-01-01"
+end_date = "2024-01-01"
+
+[ward]
+enabled = true
+ward_name = "Ward 23"
+ward_name_match = "contains"
+
+[denominator]
+kind = "none"
+
+[chart]
+title = "Average LOS - Ward 23"
+subtitle = "Monthly run chart"
+chart_type = "run"
+y_axis_unit = "absolute_number"
+y_axis_label = "Average LOS (days)"
+output_html = "output/ward_23_average_los_monthly_run.html"
+output_csv = "output/ward_23_average_los_monthly_run.csv"
+
+[[chart.interventions]]
+date = "2023-06-01"
+label = "Early discharge initiative"
+color = "#2b8a3e"
+line_dash = "dash"
+
+[chart.spc_rules]
+enable_outlier_rule = false
+enable_shift_rule = true
+enable_trend_rule = true
+shift_run_length = 6
+trend_run_length = 6

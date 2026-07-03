@@ -1,0 +1,32 @@
+[database]
+connection_string_env = "OMOP_SQLSERVER_CONNECTION_STRING"
+
+[query]
+table = "measurement"
+date_column = "measurement_datetime"
+datetime_column = "measurement_datetime"
+person_id_column = "person_id"
+visit_occurrence_id_column = "visit_occurrence_id"
+concept_id_column = "measurement_concept_id"
+concept_id = 3016771
+aggregation = "repeat_after_first_in_admission"
+date_granularity = "week"
+start_date = "2025-01-01"
+end_date = "2025-12-31"
+
+[ward]
+enabled = true
+ward_name = "Ward 10"
+ward_name_match = "contains"
+
+[denominator]
+kind = "patient_bed_day"
+
+[chart]
+title = "Repeat Amylase Tests Per Bed Day"
+subtitle = "Weekly, Ward 10"
+chart_type = "xmr"
+y_axis_unit = "number_per_patient_bed_day"
+y_axis_label = "Repeat tests per bed day"
+output_html = "output/ward_repeat_amylase_weekly_xmr.html"
+output_csv = "output/ward_repeat_amylase_weekly_xmr.csv"

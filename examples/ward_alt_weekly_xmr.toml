@@ -1,0 +1,38 @@
+[database]
+connection_string_env = "OMOP_SQLSERVER_CONNECTION_STRING"
+
+[query]
+table = "measurement"
+date_column = "measurement_datetime"
+datetime_column = "measurement_datetime"
+person_id_column = "person_id"
+visit_occurrence_id_column = "visit_occurrence_id"
+concept_id_column = "measurement_concept_id"
+concept_id = 3006923
+aggregation = "count"
+date_granularity = "week"
+start_date = "2025-01-01"
+end_date = "2025-12-31"
+
+[ward]
+enabled = true
+ward_name = "Ward 10"
+ward_name_match = "contains"
+
+[denominator]
+kind = "patient_bed_day"
+
+[chart]
+title = "Ward ALT XmR"
+subtitle = "Weekly, per bed day"
+chart_type = "xmr"
+y_axis_unit = "number_per_patient_bed_day"
+y_axis_label = "ALT tests per bed day"
+output_html = "output/ward_alt_weekly_xmr.html"
+output_csv = "output/ward_alt_weekly_xmr.csv"
+
+[[chart.interventions]]
+date = "2025-07-01"
+label = "Process change"
+color = "#e8590c"
+line_dash = "dash"

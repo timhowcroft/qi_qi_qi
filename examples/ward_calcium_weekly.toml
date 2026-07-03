@@ -1,0 +1,45 @@
+[database]
+connection_string_env = "OMOP_SQLSERVER_CONNECTION_STRING"
+
+[query]
+table = "measurement"
+date_column = "measurement_datetime"
+datetime_column = "measurement_datetime"
+person_id_column = "person_id"
+visit_occurrence_id_column = "visit_occurrence_id"
+concept_id_column = "measurement_concept_id"
+concept_id = 3015377
+aggregation = "count"
+date_granularity = "week"
+start_date = "2025-01-01"
+end_date = "2025-12-31"
+
+[ward]
+enabled = true
+ward_name = "Ward 10"
+ward_name_match = "contains"
+
+[denominator]
+kind = "patient_bed_day"
+
+[chart]
+title = "Total Calcium Tests Per Bed Day"
+subtitle = "Weekly, Ward 10"
+chart_type = "xmr"
+y_axis_unit = "number_per_patient_bed_day"
+y_axis_label = "Calcium tests per bed day"
+output_html = "output/ward_calcium_weekly_xmr.html"
+output_csv = "output/ward_calcium_weekly_xmr.csv"
+
+[chart.spc_rules]
+enable_outlier_rule = true
+enable_shift_rule = true
+enable_trend_rule = true
+shift_run_length = 7
+trend_run_length = 7
+
+[[chart.interventions]]
+date = "2025-11-07"
+label = "Process change"
+color = "#e8590c"
+line_dash = "dash"

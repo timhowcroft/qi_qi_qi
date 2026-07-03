@@ -1,0 +1,33 @@
+[project]
+name = "qi-qi-qi"
+version = "0.1.0"
+description = "TOML-driven NHS QI and SPC chart generation from OMOP data in SQL Server"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2.0",
+  "plotly>=5.24.0",
+  "pydantic>=2.8.0",
+  "sqlalchemy>=2.0.32",
+  "pyodbc>=5.1.0",
+  "typer>=0.12.3",
+]
+
+[project.scripts]
+qi-qi-qi = "qi_qi_qi.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+  "pytest>=8.3.2",
+  "ruff>=0.5.7",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
